@@ -209,9 +209,13 @@ def export_term(optimizedParameters, statistics):
     print("Optimize parameters are: a, b, c...\n" + str(optimizedParameters))
     print("Statistics are: R^2, RMSE, integration\n" + str(statistics))
 
-def export_xlsx(optimizedParameters, statistics, fname):
+def export_xlsx(optimizedParameters, statistics, fname, func_str):
     wb = xl.Workbook()
     ws = wb.active
+
+    # Label func
+    ws["A1"] = "function of fit:"
+    ws["B1"] = func_str
 
     # Label coumns
     parameters = ("a", "b", "c..")
@@ -362,7 +366,7 @@ def main():
 
     if args.Excel:
         # Add plot data in excel!
-        export_xlsx(optimizedParameters, statistics, fname)
+        export_xlsx(optimizedParameters, statistics, fname, usr_func)
 
     if sett_plot:
         if sett_plotK:
